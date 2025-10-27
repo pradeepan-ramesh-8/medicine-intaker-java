@@ -1,0 +1,411 @@
+/* Main Application Styles */
+.root {
+  -fx-font-family: "Segoe UI", Arial, sans-serif;
+  -fx-background-color: #f5f5f5;
+}
+
+/* Title Bar */
+.title-bar {
+  -fx-background-color: #2c3e50;
+  -fx-padding: 10 15;
+  -fx-alignment: center-left;
+}
+
+.title-label {
+  -fx-text-fill: white;
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+}
+
+.title-button {
+  -fx-background-color: transparent;
+  -fx-text-fill: white;
+  -fx-font-size: 16px;
+  -fx-min-width: 30px;
+  -fx-min-height: 30px;
+  -fx-cursor: hand;
+}
+
+.title-button:hover {
+  -fx-background-color: rgba(255, 255, 255, 0.2);
+  -fx-background-radius: 15px;
+}
+
+/* Tab Pane */
+.main-tab-pane {
+  -fx-background-color: transparent;
+}
+
+.main-tab-pane .tab-header-background {
+  -fx-background-color: #34495e;
+}
+
+.main-tab-pane .tab {
+  -fx-background-color: #ecf0f1;
+  -fx-padding: 10 20;
+}
+
+.main-tab-pane .tab:selected {
+  -fx-background-color: #3498db;
+}
+
+.main-tab-pane .tab-label {
+  -fx-text-fill: #2c3e50;
+  -fx-font-weight: bold;
+}
+
+.main-tab-pane .tab:selected .tab-label {
+  -fx-text-fill: white;
+}
+
+/* Dashboard Styles */
+.dashboard-container {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.welcome-section {
+  -fx-alignment: center;
+  -fx-padding: 20;
+}
+
+.welcome-title {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2c3e50;
+}
+
+.welcome-subtitle {
+  -fx-font-size: 16px;
+  -fx-text-fill: #7f8c8d;
+}
+
+.stats-container {
+  -fx-alignment: center;
+}
+
+.stat-card {
+  -fx-background-color: #ecf0f1;
+  -fx-background-radius: 8px;
+  -fx-padding: 20;
+  -fx-alignment: center;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 1);
+}
+
+.stat-title {
+  -fx-font-size: 14px;
+  -fx-text-fill: #7f8c8d;
+  -fx-text-alignment: center;
+}
+
+.stat-value {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2c3e50;
+  -fx-text-alignment: center;
+}
+
+.quick-actions-section,
+.recent-activity-section {
+  -fx-padding: 20 0;
+}
+
+.section-title {
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2c3e50;
+  -fx-padding: 0 0 10 0;
+}
+
+.action-button {
+  -fx-background-color: #3498db;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-padding: 10 20;
+  -fx-background-radius: 5px;
+  -fx-cursor: hand;
+}
+
+.action-button:hover {
+  -fx-background-color: #2980b9;
+}
+
+.primary-button {
+  -fx-background-color: #27ae60;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-padding: 10 20;
+  -fx-background-radius: 5px;
+  -fx-cursor: hand;
+}
+
+.primary-button:hover {
+  -fx-background-color: #229954;
+}
+
+/* Medicines Table */
+.medicines-container {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.medicines-header {
+  -fx-alignment: center-left;
+  -fx-padding: 0 0 20 0;
+}
+
+.medicines-table {
+  -fx-background-color: transparent;
+}
+
+.medicines-table .column-header {
+  -fx-background-color: #34495e;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+}
+
+.medicines-table .table-row-cell {
+  -fx-background-color: white;
+  -fx-border-color: #ecf0f1;
+  -fx-border-width: 0 0 1 0;
+}
+
+.medicines-table .table-row-cell:odd {
+  -fx-background-color: #f8f9fa;
+}
+
+.medicines-table .table-row-cell:selected {
+  -fx-background-color: #3498db;
+  -fx-text-fill: white;
+}
+
+/* Schedule Styles */
+.schedule-container {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.schedule-list {
+  -fx-spacing: 10;
+  -fx-padding: 10;
+}
+
+/* Reports Styles */
+.reports-container {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.report-options {
+  -fx-alignment: center;
+  -fx-padding: 20 0;
+}
+
+.report-text-area {
+  -fx-font-family: "Consolas", "Monaco", monospace;
+  -fx-font-size: 12px;
+  -fx-background-color: #f8f9fa;
+  -fx-border-color: #dee2e6;
+  -fx-border-radius: 5px;
+}
+
+/* Settings Styles */
+.settings-container {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+.settings-section {
+  -fx-spacing: 15;
+  -fx-padding: 20 0;
+}
+
+.subsection-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #34495e;
+}
+
+.setting-row {
+  -fx-alignment: center-left;
+  -fx-spacing: 10;
+}
+
+/* Activity List */
+.activity-list {
+  -fx-background-color: #f8f9fa;
+  -fx-border-color: #dee2e6;
+  -fx-border-radius: 5px;
+  -fx-padding: 10;
+}
+
+/* CheckBox Styles */
+.check-box {
+  -fx-font-size: 14px;
+}
+
+.check-box .box {
+  -fx-background-color: white;
+  -fx-border-color: #bdc3c7;
+  -fx-border-radius: 3px;
+}
+
+.check-box:selected .box {
+  -fx-background-color: #3498db;
+  -fx-border-color: #3498db;
+}
+
+/* Spinner Styles */
+.spinner {
+  -fx-background-color: white;
+  -fx-border-color: #bdc3c7;
+  -fx-border-radius: 3px;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+  -fx-background-color: #ecf0f1;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+  -fx-background-color: #bdc3c7;
+}
+
+/* ListView Styles */
+.list-view {
+  -fx-background-color: transparent;
+  -fx-border-color: #dee2e6;
+  -fx-border-radius: 5px;
+}
+
+.list-view .list-cell {
+  -fx-background-color: transparent;
+  -fx-padding: 8 12;
+  -fx-border-color: transparent transparent #ecf0f1 transparent;
+  -fx-border-width: 0 0 1 0;
+}
+
+.list-view .list-cell:selected {
+  -fx-background-color: #3498db;
+  -fx-text-fill: white;
+}
+
+/* General Button Styles */
+.button {
+  -fx-cursor: hand;
+}
+
+.button:disabled {
+  -fx-opacity: 0.6;
+  -fx-cursor: default;
+}
+
+/* Scroll Bar Styles */
+.scroll-bar {
+  -fx-background-color: #ecf0f1;
+}
+
+.scroll-bar .thumb {
+  -fx-background-color: #bdc3c7;
+  -fx-background-radius: 5px;
+}
+
+.scroll-bar .thumb:hover {
+  -fx-background-color: #95a5a6;
+}
+
+/* Focus Styles */
+.focused {
+  -fx-border-color: #3498db;
+  -fx-border-width: 2px;
+}
+
+/* Hover Effects */
+.hoverable:hover {
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 2);
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+  .stats-container {
+    -fx-orientation: vertical;
+  }
+
+  .stat-card {
+    -fx-min-width: 200px;
+  }
+}
+
+/* Dialog Styles */
+.dialog-container {
+  -fx-background-color: white;
+  -fx-min-width: 500px;
+  -fx-min-height: 600px;
+}
+
+.dialog-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2c3e50;
+  -fx-padding: 0 0 10 0;
+}
+
+.field-label {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #34495e;
+}
+
+.input-field {
+  -fx-background-color: #f8f9fa;
+  -fx-border-color: #dee2e6;
+  -fx-border-radius: 5px;
+  -fx-padding: 8 12;
+}
+
+.input-field:focused {
+  -fx-border-color: #3498db;
+  -fx-background-color: white;
+}
+
+.time-field {
+  -fx-pref-width: 80px;
+  -fx-background-color: #f8f9fa;
+  -fx-border-color: #dee2e6;
+  -fx-border-radius: 5px;
+  -fx-padding: 5 8;
+}
+
+.schedule-container {
+  -fx-alignment: center-left;
+  -fx-padding: 10 0;
+}
+
+.button-container {
+  -fx-padding: 20 0 0 0;
+}
+
+.secondary-button {
+  -fx-background-color: #95a5a6;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-padding: 10 20;
+  -fx-background-radius: 5px;
+  -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+  -fx-background-color: #7f8c8d;
+}
+
+.error-label {
+  -fx-text-fill: #e74c3c;
+  -fx-font-weight: bold;
+  -fx-padding: 10 0;
+}

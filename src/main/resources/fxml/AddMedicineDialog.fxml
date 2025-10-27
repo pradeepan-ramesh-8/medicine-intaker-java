@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.medicinereminder.controller.AddMedicineDialogController"
+      spacing="15" styleClass="dialog-container">
+   <padding>
+      <Insets top="20" right="20" bottom="20" left="20" />
+   </padding>
+   
+   <Label text="Add New Medicine" styleClass="dialog-title" />
+   
+   <!-- Medicine Name -->
+   <VBox spacing="5">
+      <Label text="Medicine Name *" styleClass="field-label" />
+      <TextField fx:id="nameField" promptText="Enter medicine name" styleClass="input-field" />
+   </VBox>
+   
+   <!-- Description -->
+   <VBox spacing="5">
+      <Label text="Description" styleClass="field-label" />
+      <TextArea fx:id="descriptionField" promptText="Enter description (optional)" 
+                prefRowCount="3" styleClass="input-field" />
+   </VBox>
+   
+   <!-- Dosage -->
+   <VBox spacing="5">
+      <Label text="Dosage *" styleClass="field-label" />
+      <TextField fx:id="dosageField" promptText="e.g., 500mg, 1 tablet" styleClass="input-field" />
+   </VBox>
+   
+   <!-- Frequency -->
+   <VBox spacing="5">
+      <Label text="Frequency *" styleClass="field-label" />
+      <ComboBox fx:id="frequencyComboBox" promptText="Select frequency" styleClass="input-field" />
+   </VBox>
+   
+   <!-- Schedule -->
+   <VBox spacing="5">
+      <Label text="Daily Schedule *" styleClass="field-label" />
+      <HBox spacing="10" styleClass="schedule-container">
+         <CheckBox fx:id="morningCheckBox" text="Morning" />
+         <TextField fx:id="morningTimeField" promptText="HH:MM" styleClass="time-field" />
+         
+         <CheckBox fx:id="afternoonCheckBox" text="Afternoon" />
+         <TextField fx:id="afternoonTimeField" promptText="HH:MM" styleClass="time-field" />
+         
+         <CheckBox fx:id="eveningCheckBox" text="Evening" />
+         <TextField fx:id="eveningTimeField" promptText="HH:MM" styleClass="time-field" />
+         
+         <CheckBox fx:id="nightCheckBox" text="Night" />
+         <TextField fx:id="nightTimeField" promptText="HH:MM" styleClass="time-field" />
+      </HBox>
+   </VBox>
+   
+   <!-- Instructions -->
+   <VBox spacing="5">
+      <Label text="Special Instructions" styleClass="field-label" />
+      <TextArea fx:id="instructionsField" promptText="Enter special instructions (optional)" 
+                prefRowCount="2" styleClass="input-field" />
+   </VBox>
+   
+   <!-- Doctor and Pharmacy Info -->
+   <HBox spacing="15">
+      <VBox spacing="5" HBox.hgrow="ALWAYS">
+         <Label text="Doctor Name" styleClass="field-label" />
+         <TextField fx:id="doctorField" promptText="Enter doctor name" styleClass="input-field" />
+      </VBox>
+      
+      <VBox spacing="5" HBox.hgrow="ALWAYS">
+         <Label text="Pharmacy Info" styleClass="field-label" />
+         <TextField fx:id="pharmacyField" promptText="Enter pharmacy info" styleClass="input-field" />
+      </VBox>
+   </HBox>
+   
+   <!-- Buttons -->
+   <HBox spacing="15" styleClass="button-container">
+      <Region HBox.hgrow="ALWAYS" />
+      <Button text="Cancel" styleClass="secondary-button" onAction="#handleCancel" />
+      <Button text="Add Medicine" styleClass="primary-button" onAction="#handleAddMedicine" />
+   </HBox>
+   
+   <!-- Error Label -->
+   <Label fx:id="errorLabel" styleClass="error-label" visible="false" />
+</VBox>
+

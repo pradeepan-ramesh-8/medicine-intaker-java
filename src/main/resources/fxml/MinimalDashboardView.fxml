@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.TilePane?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" spacing="16" styleClass="minimal-root">
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12" />
+    </padding>
+    <children>
+        <TilePane hgap="12" vgap="12" prefColumns="3">
+            <VBox styleClass="card" TilePane.alignment="CENTER_LEFT">
+                <Label text="Active Medicines" styleClass="card-title" />
+                <Label fx:id="activeValue" text="0" styleClass="card-value" />
+            </VBox>
+            <VBox styleClass="card" TilePane.alignment="CENTER_LEFT">
+                <Label text="Today's Doses" styleClass="card-title" />
+                <Label fx:id="todayValue" text="0" styleClass="card-value" />
+            </VBox>
+            <VBox styleClass="card" TilePane.alignment="CENTER_LEFT">
+                <Label text="Missed" styleClass="card-title" />
+                <Label fx:id="missedValue" text="0" styleClass="card-value" />
+            </VBox>
+        </TilePane>
+        <HBox spacing="12">
+            <Button text="Add Medicine" fx:id="addBtn" />
+            <Button text="View Schedule" fx:id="scheduleBtn" />
+            <Button text="Generate Report" fx:id="reportBtn" />
+        </HBox>
+        <ListView fx:id="activityList" prefHeight="160" VBox.vgrow="ALWAYS" />
+    </children>
+</VBox>
+
+

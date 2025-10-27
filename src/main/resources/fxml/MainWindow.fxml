@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextAlignment?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.medicinereminder.controller.MainWindowController">
+   <children>
+      <!-- Custom Title Bar -->
+      <HBox styleClass="title-bar">
+         <children>
+            <Label text="💊 Medicine Reminder &amp; Tracker" styleClass="title-label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="fullScreenBtn" text="⛶" styleClass="title-button" onAction="#toggleFullScreen" />
+            <Button fx:id="minimizeBtn" text="─" styleClass="title-button" onAction="#minimizeWindow" />
+            <Button fx:id="closeBtn" text="✕" styleClass="title-button" onAction="#closeWindow" />
+         </children>
+      </HBox>
+      
+      <!-- Main Content -->
+      <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" VBox.vgrow="ALWAYS">
+         <tabs>
+            <!-- Dashboard Tab -->
+            <Tab text="Dashboard" closable="false">
+               <content>
+                  <VBox spacing="20" styleClass="dashboard-container" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                     </padding>
+                     
+                     <!-- Dashboard host allows swapping between different dashboards -->
+                     <StackPane fx:id="dashboardHost" VBox.vgrow="ALWAYS" />
+                     
+                     <!-- Quick Stats -->
+                     <HBox spacing="20" styleClass="stats-container">
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                           <Label text="Active Medicines" styleClass="stat-title" />
+                           <Label fx:id="activeMedicinesLabel" text="0" styleClass="stat-value" />
+                        </VBox>
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                           <Label text="Today's Doses" styleClass="stat-title" />
+                           <Label fx:id="todayDosesLabel" text="0" styleClass="stat-value" />
+                        </VBox>
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                           <Label text="Missed Doses" styleClass="stat-title" />
+                           <Label fx:id="missedDosesLabel" text="0" styleClass="stat-value" />
+                        </VBox>
+                     </HBox>
+                     
+                     <!-- Quick Actions -->
+                     <VBox styleClass="quick-actions-section">
+                        <Label text="Quick Actions" styleClass="section-title" />
+                        <HBox spacing="15">
+                           <Button text="Add Medicine" styleClass="action-button" onAction="#showAddMedicineDialog" />
+                           <Button text="Mark Dose Taken" styleClass="action-button" onAction="#showMarkDoseDialog" />
+                           <Button text="View Reports" styleClass="action-button" onAction="#showReports" />
+                        </HBox>
+                     </VBox>
+                     
+                     <!-- Recent Activity -->
+                     <VBox styleClass="recent-activity-section">
+                        <Label text="Recent Activity" styleClass="section-title" />
+                        <ListView fx:id="recentActivityList" styleClass="activity-list" />
+                     </VBox>
+                  </VBox>
+               </content>
+            </Tab>
+            
+            <!-- Medicines Tab -->
+            <Tab text="Medicines" closable="false">
+               <content>
+                  <VBox spacing="20" styleClass="medicines-container" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                     </padding>
+                     
+                     <!-- Medicines Header -->
+                     <HBox styleClass="medicines-header">
+                        <Label text="Your Medicines" styleClass="section-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="+ Add New Medicine" styleClass="primary-button" onAction="#showAddMedicineDialog" />
+                     </HBox>
+                     
+                     <!-- Medicines List -->
+                     <TableView fx:id="medicinesTable" styleClass="medicines-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                           <TableColumn text="Name" fx:id="nameColumn" />
+                           <TableColumn text="Dosage" fx:id="dosageColumn" />
+                           <TableColumn text="Frequency" fx:id="frequencyColumn" />
+                           <TableColumn text="Schedule" fx:id="scheduleColumn" />
+                           <TableColumn text="Status" fx:id="statusColumn" />
+                           <TableColumn text="Actions" fx:id="actionsColumn" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+               </content>
+            </Tab>
+            
+            <!-- Schedule Tab -->
+            <Tab text="Schedule" closable="false">
+               <content>
+                  <VBox spacing="20" styleClass="schedule-container" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                     </padding>
+                     
+                     <Label text="Today's Schedule" styleClass="section-title" />
+                     
+                     <!-- Today's Doses -->
+                     <VBox fx:id="todayScheduleContainer" styleClass="schedule-list" VBox.vgrow="ALWAYS" />
+                     
+                     <!-- Upcoming Doses -->
+                     <Label text="Upcoming Doses" styleClass="section-title" />
+                     <VBox fx:id="upcomingDosesContainer" styleClass="schedule-list" VBox.vgrow="ALWAYS" />
+                  </VBox>
+               </content>
+            </Tab>
+            
+            <!-- Reports Tab -->
+            <Tab text="Reports" closable="false">
+               <content>
+                  <VBox spacing="20" styleClass="reports-container" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                     </padding>
+                     
+                     <Label text="Medicine Reports" styleClass="section-title" />
+                     
+                     <!-- Report Options -->
+                     <HBox spacing="15" styleClass="report-options">
+                        <Button text="Generate Weekly Report" styleClass="action-button" onAction="#generateWeeklyReport" />
+                        <Button text="Generate Monthly Report" styleClass="action-button" onAction="#generateMonthlyReport" />
+                        <Button text="Export to PDF" styleClass="action-button" onAction="#exportToPDF" />
+                     </HBox>
+                     
+                     <!-- Report Display -->
+                     <TextArea fx:id="reportTextArea" styleClass="report-text-area" editable="false" VBox.vgrow="ALWAYS" />
+                  </VBox>
+               </content>
+            </Tab>
+            
+            <!-- Settings Tab -->
+            <Tab text="Settings" closable="false">
+               <content>
+                  <VBox spacing="20" styleClass="settings-container">
+                     <padding>
+                        <Insets top="20" right="20" bottom="20" left="20" />
+                     </padding>
+                     
+                     <Label text="Application Settings" styleClass="section-title" />
+                     
+                     <!-- Notification Settings -->
+                     <VBox styleClass="settings-section">
+                        <Label text="Notification Settings" styleClass="subsection-title" />
+                        <CheckBox fx:id="enableNotificationsCheckBox" text="Enable Desktop Notifications" />
+                        <CheckBox fx:id="soundNotificationsCheckBox" text="Enable Sound Notifications" />
+                        <HBox spacing="10" styleClass="setting-row">
+                           <Label text="Reminder Advance Time (minutes):" />
+                           <Spinner fx:id="reminderAdvanceSpinner" editable="true" />
+                        </HBox>
+                     </VBox>
+                     
+                     <!-- Data Settings -->
+                     <VBox styleClass="settings-section">
+                        <Label text="Data Management" styleClass="subsection-title" />
+                        <HBox spacing="15">
+                           <Button text="Backup Data" styleClass="action-button" onAction="#backupData" />
+                           <Button text="Restore Data" styleClass="action-button" onAction="#restoreData" />
+                           <Button text="Clear All Data" styleClass="action-button" onAction="#clearAllData" />
+                        </HBox>
+                     </VBox>
+                     
+                     <!-- Appearance -->
+                     <VBox styleClass="settings-section">
+                        <Label text="Appearance" styleClass="subsection-title" />
+                        <HBox spacing="10" styleClass="setting-row">
+                           <Label text="Dashboard Style:" />
+                           <ComboBox fx:id="dashboardStyleCombo" promptText="Choose style" />
+                        </HBox>
+                     </VBox>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </children>
+</VBox>
+

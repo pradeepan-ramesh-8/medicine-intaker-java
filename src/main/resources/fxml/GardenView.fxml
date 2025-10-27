@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.medicinereminder.controller.GardenViewController"
+      spacing="8" styleClass="garden-root" VBox.vgrow="ALWAYS">
+   <children>
+      <StackPane prefHeight="240" prefWidth="360" styleClass="garden-canvas" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Background "soil" circle -->
+            <Circle fx:id="soilCircle" radius="90" fill="#f2f6f7"/>
+
+            <!-- Plant group: simple stem and two leaves as ellipses (placeholder) -->
+            <Group fx:id="plantGroup">
+               <Ellipse fx:id="leafLeft" centerX="-18" centerY="0" radiusX="12" radiusY="22" fill="#6bbf59"/>
+               <Ellipse fx:id="leafRight" centerX="18" centerY="-10" radiusX="12" radiusY="22" fill="#6bbf59"/>
+               <Ellipse fx:id="bud" centerX="0" centerY="-32" radiusX="8" radiusY="12" fill="#4aa34b"/>
+            </Group>
+
+            <!-- Pulse ring for due reminder -->
+            <Circle fx:id="pulseRing" radius="95" fill="TRANSPARENT" stroke="#87c6ff" strokeWidth="2" opacity="0"/>
+         </children>
+      </StackPane>
+      <Label fx:id="statusLabel" text="" styleClass="garden-status"/>
+      <Label fx:id="coachLabel" text="" styleClass="garden-coach"/>
+   </children>
+</VBox>
+
+

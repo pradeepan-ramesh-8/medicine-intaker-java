@@ -1,0 +1,2 @@
+step one : javac -cp ".;target/classes;javafx-sdk-21.0.2/lib/*;C:\Users\jaide\.m2\repository\org\xerial\sqlite-jdbc\3.42.0.0\sqlite-jdbc-3.42.0.0.jar" -d target/classes src/main/java/com/medicinereminder/controller/MainWindowController.java
+step two : java --module-path "javafx-sdk-21.0.2\lib" --add-modules javafx.controls,javafx.fxml,javafx.graphics -cp "target/classes;C:\Users\jaide\.m2\repository\org\xerial\sqlite-jdbc\3.42.0.0\sqlite-jdbc-3.42.0.0.jar" com.medicinereminder.Main
